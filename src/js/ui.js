@@ -173,3 +173,4 @@ for (const [v, k] of [['--bg', 'stage'], ['--bgp', 'stagep']]) document.document
 STAGE = new Stage($('#stage'));
 if (location.protocol === 'https:' && navigator.serviceWorker) navigator.serviceWorker.register('sw.js').catch(() => {});
 location.hash === '#tv' ? bootTV() : bootHost();
+$('#boot').remove();
