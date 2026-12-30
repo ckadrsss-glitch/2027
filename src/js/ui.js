@@ -171,4 +171,5 @@ async function bootHost() {
 document.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (!b || b.disabled) { if (e.target.id === 'modal' && !asker) closeModal(); return; } const [n, ...a] = b.dataset.a.split(':'); A[n](...a); if (UI.modal && ['undo', 'fixt'].includes(n)) openModal(UI.modal); if (b.isConnected && e.detail) b.blur(); });
 for (const [v, k] of [['--bg', 'stage'], ['--bgp', 'stagep']]) document.documentElement.style.setProperty(v, `url("${ASSETS[k]}")`);
 STAGE = new Stage($('#stage'));
+if (location.protocol === 'https:' && navigator.serviceWorker) navigator.serviceWorker.register('sw.js').catch(() => {});
 location.hash === '#tv' ? bootTV() : bootHost();

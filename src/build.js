@@ -5,10 +5,10 @@ const face = (n, f, w, u) => `@font-face{font-family:'${n}';src:url(${b64('asset
 const css = face('Yeseva One', 'yeseva-cy.woff2', 400, cy) + face('Yeseva One', 'yeseva-la.woff2', 400, la) + face('Golos Text', 'golos-cy.woff2', '400 900', cy) + face('Golos Text', 'golos-la.woff2', '400 900', la) + r('style.css');
 const mkjs = () => `const BUILTIN=${JSON.stringify(Array.from({ length: 8 }, (_, i) => songs[i] || null))};const ASSETS=${JSON.stringify(assets)};const UI_ICONS=${r('assets/ui-icons.json')};const ITEM_SVG=${r('assets/item-icons.json')};\n` + ['data', 'util', 'audio', 'fx', 'stage', 'host', 'ui'].map(f => r(`js/${f}.js`).toString().replace(/^'use strict';\n/, '')).join('\n');
 // Песни семьи: src/assets/songs/0.mp3 … 7.mp3 в порядке списка SONGS. Без них приложение тоже соберётся.
-const cp = require('child_process'), START = [12.5, 25, 22, 65, 13, 30, 43, 55.5], songs = []; let songTags = '';
+const cp = require('child_process'), songs = []; let songTags = '';
 for (let i = 0; i < 8; i++) { const f = path.join(d, 'assets/songs', i + '.mp3'); if (!fs.existsSync(f)) continue;
   const raw = cp.execFileSync('ffmpeg', ['-v', 'error', '-i', f, '-ac', '1', '-ar', '8000', '-f', 's16le', '-'], { maxBuffer: 1e8 }), n = raw.length / 2, st = n / 240, peaks = [];
   for (let k = 0; k < 240; k++) { let m = 0; for (let j = Math.floor(k * st); j < (k + 1) * st && j < n; j++) m = Math.max(m, Math.abs(raw.readInt16LE(j * 2))); peaks.push(+(m / 32768).toFixed(2)); }
-  songs[i] = { builtin: true, size: fs.statSync(f).size, dur: n / 8000, peaks, start: START[i] }; songTags += `<script type="text/plain" id="song-${i}">${fs.readFileSync(f).toString('base64')}</script>\n`; }
+  songs[i] = { builtin: true, size: fs.statSync(f).size, dur: n / 8000, peaks }; songTags += `<script type="text/plain" id="song-${i}">${fs.readFileSync(f).toString('base64')}</script>\n`; }
 const map = { songs: songTags, css, js: `'use strict';\n${mkjs().replace(/<\/script/gi, '<\\/script')}`, icon: assets.b1 };
 const out = r('template.html').toString().replace(/\{\{(\w+)\}\}/g, (_, k) => map[k]); fs.writeFileSync(path.join(d, '..', 'index.html'), out); console.log('index.html', (out.length / 1048576).toFixed(2), 'МБ');

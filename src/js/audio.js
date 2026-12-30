@@ -94,7 +94,7 @@ const Music = {
   meta: {}, status: {}, buf: null, bufId: null, onchange: () => {}, src: null, token: 0,
   live: { st: 'idle' }, // idle | count | play | done
   /* Встроенные песни лежат в конце index.html; свой файл из IndexedDB имеет приоритет */
-  own(i) { return BUILTIN[i] && { ...BUILTIN[i], name: `${SONGS[i].artist} ${SONGS[i].title}` }; },
+  own(i) { return BUILTIN[i] && { ...BUILTIN[i], start: STARTS[i], name: `${SONGS[i].artist} ${SONGS[i].title}` }; },
   async bytes(i) {
     if (!this.meta[i]?.builtin) return DB.get('blob', i);
     if (document.readyState === 'loading') await new Promise(r => document.addEventListener('DOMContentLoaded', r, { once: true }));
@@ -121,7 +121,7 @@ const Music = {
       try { b = await this.decode(ab.slice(0)); } catch { throw new Error('не удалось прочитать звук. Сохраните песню в MP3 и попробуйте снова'); }
       if (b.duration < 1) throw new Error('запись короче одной секунды');
       const old = this.meta[i];
-      const m = { name: file.name, size: ab.byteLength, type: file.type, dur: b.duration, peaks: this.peaks(b), start: clamp(old && !old.builtin ? old.start : 0, 0, Math.max(0, b.duration - CLIP)), cover: await this.cover(ab) };
+      const m = { name: file.name, size: ab.byteLength, type: file.type, dur: b.duration, peaks: this.peaks(b), start: clamp(old && !old.builtin ? old.start : STARTS[i], 0, Math.max(0, b.duration - CLIP)), cover: await this.cover(ab) };
       await DB.put('blob', i, ab); await DB.put('meta', i, m);
       this.meta[i] = m; this.buf = b; this.bufId = i; this.status[i] = this.silent(b, m.start) ? 'silent' : 'ok'; this.onchange(); return m;
     } catch (e) { this.status[i] = this.meta[i] ? 'stored' : 'none'; this.onchange(); throw e; }
