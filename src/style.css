@@ -166,6 +166,7 @@ ol,ul{list-style:none;padding:0}
 .portrait .pl{gap:calc(var(--u)*1.6)}.portrait .pl b{font-size:calc(var(--u)*4)}.portrait .pl i{font-size:calc(var(--u)*2.6)}
 .nochips.portrait .tr{grid-template-columns:minmax(0,1fr) auto 1.1em;gap:calc(var(--u)*.7);font-size:calc(var(--u)*2.2)}.nochips.portrait .tr .ball{display:none}.nochips.portrait .tr span{gap:.15em}.nochips.portrait .tr i{width:.95em;height:.95em}
 .portrait .ht u{display:none}
+.nochips.portrait .k-hub .ttl{font-size:calc(var(--u)*4.6)!important}.nochips.portrait .k-hub .center{gap:calc(var(--u)*1.4)}.nochips.portrait .k-hub .prog li{padding-block:.3em}
 .calm .bg,.calm .lights,.calm .rays{animation:none}
 
 /* ─────────── Пульт ─────────── */

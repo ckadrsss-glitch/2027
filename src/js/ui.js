@@ -26,7 +26,7 @@ const hint = (html, word = 'Подсказка') => `${B('peek', ico(UI.peek ? '
 
 function drawPult() {
   const scr = S.screen, c = S.cur && S.c[S.cur]; let nx = 'Дальше', wide = '', mid = '', timer = false;
-  if (scr === 'hub') { const n = nextContest(); nx = n ? 'К конкурсу' : 'К финалу'; mid = `<p class="lab">${n ? `Дальше по программе: <b>${CONTESTS[CID[n]].title}</b>` : '<b>Все конкурсы сыграны</b>'}</p><div class="row">${CONTESTS.map((k, i) => B('open:' + k.id, `${i + 1}. ${k.title}`, k.id === n ? 'on sm' : 'sm')).join('')}</div>`; }
+  if (scr === 'hub') { const n = nextContest(); nx = n ? 'К конкурсу' : 'К финалу'; mid = `<p class="lab">${n ? `Дальше по программе: <b>${CONTESTS[CID[n]].title}</b>` : '<b>Все конкурсы сыграны</b>'}</p><div class="row">${CONTESTS.map((k, i) => B('open:' + k.id, `${i + 1}. ${k.title}`, k.id === n ? 'on sm' : 'sm')).join('')}${B('modal:session', ico('pencil') + 'Имена игроков', 'sm')}</div>`; }
   if (scr === 'rating') { nx = S.back ? 'Вернуться к игре' : nextContest() ? 'Следующий конкурс' : 'К финалу'; const n = nextContest(); mid = `<p class="lab">${S.back ? 'Зрители видят промежуточный рейтинг.' : n ? `Дальше: <b>${CONTESTS[CID[n]].title}</b>` : '<b>Впереди награждение</b>'}</p><div class="row">${B('modal:results', ico('pencil') + 'Исправить результаты')}${B('applause', ico('sparkles') + 'Аплодисменты')}</div>`; }
   if (scr === 'final') {
     const st = finalSteps(), k = Math.min(S.finalStep, st.length - 1), n = st[k + 1]; nx = n === undefined ? 'Готово' : n === 'table' ? 'Итоговая таблица' : n === 1 ? 'Объявить победителя' : `Объявить ${n}-е место`;
